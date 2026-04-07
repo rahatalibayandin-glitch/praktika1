@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивные примеры JavaScript</title>
+  <link rel="stylesheet" href="practic2.css">
+</head>
+<body>
+    <h1>JavaScript</h1>
+    <div class="example">
+        <h3>1. Изменение текста элемента</h3>
+        <div id="textElement" class="text-element">
+        </div>
+        <button onclick="changeText()">Изменить текст</button>
+    </div>
+    <div class="example">
+        <h3>2. Изменение изображения</h3>
+        <div class="image-container">
+            <img id="dynamicImage" src="https://via.placeholder.com/300x200/2196f3/ffffff?text=Изображение+1" alt="Динамическое изображение">
+        </div>
+        <button onclick="changeImage()">Сменить изображение</button>
+    </div>
+
+    <div class="example">
+        <h3>3. Переключение CSS-класса</h3>
+        <div id="multiClassElement" class="multi-class-element base-style highlight-style">
+        </div>
+        <button onclick="toggleClass()">Переключить стиль</button>
+    </div>
+    <script>
+        let textCounter = 1;
+        let imageCounter = 1;
+        let isHighlighted = false;
+        function changeText() {
+            const textElement = document.getElementById('textElement');
+            textCounter++;
+            if (textCounter % 3 === 1) {
+                textElement.textContent = 'Текст изменён в первый раз!';
+            } else if (textCounter % 3 === 2) {
+                textElement.textContent = 'Текст изменён во второй раз!';
+            } else {
+                textElement.textContent = 'Текст вернулся к исходному состоянию.';
+                textCounter = 0;
+            }
+        }
+        function changeImage() {
+            const imageElement = document.getElementById('dynamicImage');
+            imageCounter++;
+            
+            const colors = [
+                'https://via.placeholder.com/300x200/2196f3/ffffff?text=Изображение+1',
+                'https://via.placeholder.com/300x200/ff5722/ffffff?text=Изображение+2',
+                'https://via.placeholder.com/300x200/4caf50/ffffff?text=Изображение+3',
+                'https://via.placeholder.com/300x200/9c27b0/ffffff?text=Изображение+4'
+            ];
+            imageElement.src = colors[(imageCounter - 1) % colors.length];
+        }
+        function toggleClass() {
+            const element = document.getElementById('multiClassElement');
+            isHighlighted = !isHighlighted;
+            
+            if (isHighlighted) {
+                element.classList.add('highlight-style');
+                element.classList.remove('base-style');
+            } else {
+                element.classList.add('base-style');
+                element.classList.remove('highlight-style');
+            }
+        }
+    </script>
+</body>
+</html>

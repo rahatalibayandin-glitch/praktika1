@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerGym - Тренажерный Зал</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        /* Навигация */
+        nav {
+            background: linear-gradient(135deg, #ff6b35 0%, #ee5a24 100%);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            transform: translateY(-3px);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(135deg, #ff6b35 0%, #ee5a24 100%);
+            color: white;
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #ff6b35;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b35, #ee5a24);
+            margin: 20px auto 0;
+        }
+
+        /* Классы */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .class-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(238, 90, 36, 0.1) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .class-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6b35;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(238, 90, 36, 0.2) 100%);
+        }
+
+        .class-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .class-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .class-time {
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .class-trainer {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        /* Тренеры */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trainer-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(238, 90, 36, 0.1) 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ee5a24 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+
+        .trainer-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .trainer-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ff6b35;
+        }
+
+        .trainer-spec {
+            color: #aaa;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .trainer-bio {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        /* Членство */
+        .membership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .membership-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(238, 90, 36, 0.1) 100%);
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .membership-card:hover {
+            border-color: #ff6b35;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2) 0%, rgba(238, 90, 36, 0.2) 100%);
+            transform: translateY(-5px);
+        }
+
+        .membership-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #ff6b35;
+        }
+
+        .membership-price {
+            font-size: 2.5em;
+            color: #ff6b35;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .membership-features {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .membership-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            color: #aaa;
+        }
+
+        .membership-features li::before {
+            content: '✓ ';
+            color: #ff6b35;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .membership-card .cta-btn {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Футер */
+        footer {
+            background: #050505;
+            padding: 40px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 15px;
+                font-size: 0.9em;
+            }
+
+            .banner {
+                padding: 60px 20px;
+            }
+
+            .banner h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">💪 PowerGym</div>
+        <ul>
+            <li><a href="#classes">Классы</a></li>
+            <li><a href="#trainers">Тренеры</a></li>
+            <li><a href="#membership">Членство</a></li>
+            <li><a href="#">График</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+        <h1>Трансформируй Своё Тело</h1>
+        <p>Профессиональный тренажёрный зал с лучшими тренерами</p>
+        <a href="#" class="cta-btn">Начать Сегодня</a>
+    </section>
+
+    <section id="classes">
+        <h2>Групповые Классы</h2>
+        <div class="classes-grid">
+            <div class="class-card">
+                <div class="class-icon">🏋️</div>
+                <h3>Силовая Тренировка</h3>
+                <div class="class-time">🕐 08:00 - 09:00</div>
+                <div class="class-trainer">Тренер: Денис</div>
+                <p>Интенсивная тренировка с весами</p>
+            </div>
+
+            <div class="class-card">
+                <div class="class-icon">🤸</div>
+                <h3>Йога</h3>
+                <div class="class-time">🕐 09:30 - 10:30</div>
+                <div class="class-trainer">Тренер: Анна</div>
+                <p>Релаксация и растяжка тела</p>
+            </div>
+
+            <div class="class-card">
+                <div class="class-icon">🚴</div>
+                <h3>Спиннинг</h3>
+                <div class="class-time">🕐 18:00 - 19:00</div>
+                <div class="class-trainer">Тренер: Артем</div>
+                <p>Высокоинтенсивная кардио-тренировка</p>
+            </div>
+
+            <div class="class-card">
+                <div class="class-icon">🥊</div>
+                <h3>Бокс</h3>
+                <div class="class-time">🕐 19:00 - 20:00</div>
+                <div class="class-trainer">Тренер: Виктор</div>
+                <p>Техника и комбинации в боксе</p>
+            </div>
+
+            <div class="class-card">
+                <div class="class-icon">🧘</div>
+                <h3>Пилатес</h3>
+                <div class="class-time">🕐 10:00 - 11:00</div>
+                <div class="class-trainer">Тренер: Мария</div>
+                <p>Укрепление мышц корпуса</p>
+            </div>
+
+            <div class="class-card">
+                <div class="class-icon">🏃</div>
+                <h3>HIIT Тренировка</h3>
+                <div class="class-time">🕐 17:00 - 17:45</div>
+                <div class="class-trainer">Тренер: Сергей</div>
+                <p>Интервальная высокоинтенсивная тренировка</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="trainers">
+        <h2>Наши Тренеры</h2>
+        <div class="trainers-grid">
+            <div class="trainer-card">
+                <div class="trainer-image">👨‍🏫</div>
+                <div class="trainer-info">
+                    <div class="trainer-name">Денис Иванов</div>
+                    <div class="trainer-spec">Тренер по силовой подготовке</div>
+                    <div class="trainer-bio">10 лет опыта в бодибилдинге</div>
+                </div>
+            </div>
+
+            <div class="trainer-card">
+                <div class="trainer-image">👩‍🏫</div>
+                <div class="trainer-info">
+                    <div class="trainer-name">Анна Петрова</div>
+                    <div class="trainer-spec">Инструктор йоги</div>
+                    <div class="trainer-bio">Сертифицирована международно</div>
+                </div>
+            </div>
+
+            <div class="trainer-card">
+                <div class="trainer-image">👨‍💼</div>
+                <div class="trainer-info">
+                    <div class="trainer-name">Артем Смирнов</div>
+                    <div class="trainer-spec">Тренер кардио</div>
+                    <div class="trainer-bio">Мастер спорта по легкой атлетике</div>
+                </div>
+            </div>
+
+            <div class="trainer-card">
+                <div class="trainer-image">👨‍🏫</div>
+                <div class="trainer-info">
+                    <div class="trainer-name">Виктор Орлов</div>
+                    <div class="trainer-spec">Тренер по боксу</div>
+                    <div class="trainer-bio">Чемпион района по боксу</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership">
+        <h2>Планы Членства</h2>
+        <div class="membership-grid">
+            <div class="membership-card">
+                <h3>Месячное</h3>
+                <div class="membership-price">15 000 ₸</div>
+                <ul class="membership-features">
+                    <li>Неограниченный доступ</li>
+                    <li>Все тренажеры</li>
+                    <li>2 консультации</li>
+                    <li>Раздевалка</li>
+                </ul>
+                <a href="#" class="cta-btn">Выбрать</a>
+            </div>
+
+            <div class="membership-card">
+                <h3>Квартальное</h3>
+                <div class="membership-price">40 000 ₸</div>
+                <ul class="membership-features">
+                    <li>Всё из месячного</li>
+                    <li>Приоритетное бронирование</li>
+                    <li>4 консультации</li>
+                    <li>Скидка на услуги</li>
+                </ul>
+                <a href="#" class="cta-btn">Выбрать</a>
+            </div>
+
+            <div class="membership-card">
+                <h3>Годовое</h3>
+                <div class="membership-price">140 000 ₸</div>
+                <ul class="membership-features">
+                    <li>Всё из квартального</li>
+                    <li>Личный тренер</li>
+                    <li>План питания</li>
+                    <li>Отслеживание прогресса</li>
+                </ul>
+                <a href="#" class="cta-btn">Выбрать</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 PowerGym. Все права защищены.</p>
+    </footer>
+</body>
+</html>

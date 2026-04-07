@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyGlow - Салон Красоты</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fafafa;
+            color: #333;
+        }
+
+        /* Навигация */
+        nav {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #d946ef;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #d946ef;
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+            color: white;
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #d946ef;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #d946ef, #ec4899);
+            margin: 20px auto 0;
+        }
+
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+        }
+
+        .service-info {
+            padding: 25px;
+        }
+
+        .service-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .service-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .service-price {
+            font-size: 1.4em;
+            color: #d946ef;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .service-duration {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .book-service-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .book-service-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(217, 70, 239, 0.3);
+        }
+
+        /* Мастера */
+        .stylists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stylist-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stylist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .stylist-avatar {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+
+        .stylist-info {
+            padding: 20px;
+        }
+
+        .stylist-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .stylist-specialty {
+            color: #d946ef;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .stylist-bio {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .stylist-rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+
+        /* График бронирования */
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .booking-form h3 {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #d946ef;
+            box-shadow: 0 0 5px rgba(217, 70, 239, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d946ef 0%, #ec4899 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(217, 70, 239, 0.3);
+        }
+
+        /* Портфолио */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Футер */
+        footer {
+            background: #333;
+            color: #999;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .banner {
+                padding: 60px 20px;
+            }
+
+            .banner h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .services-grid,
+            .stylists-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">💅 BeautyGlow</div>
+        <ul>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#stylists">Мастера</a></li>
+            <li><a href="#portfolio">Портфолио</a></li>
+            <li><a href="#booking">Бронирование</a></li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+        <h1>Вам будет красиво</h1>
+        <p>Профессиональный салон красоты с опытными мастерами</p>
+        <a href="#booking" class="cta-btn">Записаться сейчас</a>
+    </section>
+
+    <section id="services">
+        <h2>Наши Услуги</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-image">✂️</div>
+                <div class="service-info">
+                    <div class="service-name">Стрижка и укладка</div>
+                    <div class="service-description">Профессиональная стрижка с учётом типа волос</div>
+                    <div class="service-duration">⏱️ 45 минут</div>
+                    <div class="service-price">5 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">🎨</div>
+                <div class="service-info">
+                    <div class="service-name">Окрашивание волос</div>
+                    <div class="service-description">Премиум краски с защитой и уходом</div>
+                    <div class="service-duration">⏱️ 2 часа</div>
+                    <div class="service-price">12 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">💆</div>
+                <div class="service-info">
+                    <div class="service-name">Уход за лицом</div>
+                    <div class="service-description">Глубокая чистка и питание кожи</div>
+                    <div class="service-duration">⏱️ 1 час</div>
+                    <div class="service-price">8 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">💅</div>
+                <div class="service-info">
+                    <div class="service-name">Маникюр</div>
+                    <div class="service-description">Классический или гел-маникюр</div>
+                    <div class="service-duration">⏱️ 45 минут</div>
+                    <div class="service-price">4 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">🦶</div>
+                <div class="service-info">
+                    <div class="service-name">Педикюр</div>
+                    <div class="service-description">Уход за ногтями ног и кожей</div>
+                    <div class="service-duration">⏱️ 1 час</div>
+                    <div class="service-price">5 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-image">💇</div>
+                <div class="service-info">
+                    <div class="service-name">Ламинирование волос</div>
+                    <div class="service-description">Восстановление и защита волос</div>
+                    <div class="service-duration">⏱️ 1.5 часа</div>
+                    <div class="service-price">10 000 ₸</div>
+                    <button class="book-service-btn">Записаться</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stylists">
+        <h2>Наши Мастера</h2>
+        <div class="stylists-grid">
+            <div class="stylist-card">
+                <div class="stylist-avatar">👩‍🦰</div>
+                <div class="stylist-info">
+                    <div class="stylist-name">Александра</div>
+                    <div class="stylist-specialty">Парикмахер</div>
+                    <div class="stylist-bio">12 лет опыта в парикмахерском мастерстве</div>
+                    <div class="stylist-rating">⭐⭐⭐⭐⭐ (48 отзывов)</div>
+                </div>
+            </div>
+
+            <div class="stylist-card">
+                <div class="stylist-avatar">👩‍🦱</div>
+                <div class="stylist-info">
+                    <div class="stylist-name">Мария</div>
+                    <div class="stylist-specialty">Мастер маникюра</div>
+                    <div class="stylist-bio">8 лет в индустрии красоты</div>
+                    <div class="stylist-rating">⭐⭐⭐⭐⭐ (35 отзывов)</div>
+                </div>
+            </div>
+
+            <div class="stylist-card">
+                <div class="stylist-avatar">👩‍🦳</div>
+                <div class="stylist-info">
+                    <div class="stylist-name">Виктория</div>
+                    <div class="stylist-specialty">Косметолог</div>
+                    <div class="stylist-bio">Сертифицирована на уход за кожей</div>
+                    <div class="stylist-rating">⭐⭐⭐⭐⭐ (52 отзыва)</div>
+                </div>
+            </div>
+
+            <div class="stylist-card">
+                <div class="stylist-avatar">👩</div>
+                <div class="stylist-info">
+                    <div class="stylist-name">Елена</div>
+                    <div class="stylist-specialty">Специалист по окрашиванию</div>
+                    <div class="stylist-bio">Работает с премиум брендами</div>
+                    <div class="stylist-rating">⭐⭐⭐⭐⭐ (45 отзывов)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Портфолио</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=250&fit=crop" alt="Работа 1">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&h=250&fit=crop" alt="Работа 2">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1560264357-8d9766a63f46?w=300&h=250&fit=crop" alt="Работа 3">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1579262970421-cb5558ff91b5?w=300&h=250&fit=crop" alt="Работа 4">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1554411900-e2a0f3f5bfea?w=300&h=250&fit=crop" alt="Работа 5">
+            </div>
+            <div class="portfolio-item">
+                <img src="https://images.unsplash.com/photo-1553707635-c5d5c2883bc2?w=300&h=250&fit=crop" alt="Работа 6">
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="booking-form">
+            <h3>📅 Запись на услугу</h3>
+            <form>
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" placeholder="Иван Петров" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="+7 (700) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label>Услуга</label>
+                    <select required>
+                        <option>-- Выберите услугу --</option>
+                        <option>Стрижка и укладка</option>
+                        <option>Окрашивание волос</option>
+                        <option>Уход за лицом</option>
+                        <option>Маникюр</option>
+                        <option>Педикюр</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Пожелания</label>
+                    <textarea placeholder="Любые пожелания к мастеру..." rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Записаться</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 BeautyGlow. Все права защищены.</p>
+    </footer>
+</body>
+</html>

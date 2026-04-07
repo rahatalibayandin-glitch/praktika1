@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Salon - Парикмахерская</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        
+        header { text-align: center; padding: 80px 20px; background: linear-gradient(rgba(138,43,226,0.7), rgba(147,51,234,0.7)), url('https://images.unsplash.com/photo-1521746727202-7d02aee11d00?w=1200'); background-size: cover; color: white; }
+        header h1 { font-size: 3.5em; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        header p { font-size: 1.2em; margin-top: 10px; }
+        
+        nav { display: flex; justify-content: center; background: linear-gradient(135deg, #9932cc, #8a2be2); padding: 20px; position: sticky; top: 0; z-index: 100; gap: 20px; flex-wrap: wrap; }
+        nav a { color: white; text-decoration: none; padding: 10px 20px; border-radius: 5px; transition: 0.3s; }
+        nav a:hover, nav a.active { background: rgba(255,255,255,0.2); }
+        
+        section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        section h2 { font-size: 2.5em; margin-bottom: 40px; text-align: center; color: #8a2be2; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
+        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: 0.4s; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(138,43,226,0.2); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card h3 { color: #8a2be2; padding: 15px 15px 0; font-size: 1.5em; }
+        .card p { color: #666; padding: 0 15px; }
+        .price { color: #8a2be2; font-size: 1.3em; font-weight: bold; padding: 15px; }
+        
+        form { background: white; padding: 40px; border-radius: 10px; max-width: 600px; margin: 40px auto; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        form input, form textarea, form select { width: 100%; padding: 12px; margin: 10px 0 20px; border: 1px solid #ddd; border-radius: 5px; background: #fafafa; }
+        form label { display: block; color: #8a2be2; font-weight: bold; margin-top: 15px; }
+        
+        button { background: linear-gradient(135deg, #8a2be2, #9932cc); color: white; border: none; padding: 15px 40px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; width: 100%; }
+        button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(138,43,226,0.3); }
+        
+        .cart-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #8a2be2, #9932cc); color: white; font-size: 1.5em; cursor: pointer; z-index: 200; }
+        .cart-badge { position: absolute; top: -10px; right: -10px; background: #fff; color: #8a2be2; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 400; }
+        .modal.show { display: flex; }
+        .modal-content { background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 500px; max-height: 600px; overflow-y: auto; }
+        
+        footer { background: #333; text-align: center; padding: 30px; color: white; margin-top: 60px; }
+        
+        @media (max-width: 768px) { header h1 { font-size: 2.5em; } .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✨ Style Salon</h1>
+        <p>Профессиональное парикмахерское обслуживание</p>
+    </header>
+    
+    <nav>
+        <a href="#services" class="nav-link" onclick="setActive(this)">Услуги</a>
+        <a href="#masters" class="nav-link" onclick="setActive(this)">Мастера</a>
+        <a href="#reviews" class="nav-link" onclick="setActive(this)">Отзывы</a>
+        <a href="#booking" class="nav-link" onclick="setActive(this)">Запись</a>
+        <a href="#contact" class="nav-link" onclick="setActive(this)">Контакты</a>
+    </nav>
+    
+    <section id="services">
+        <h2>✨ Наши услуги</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1521746727202-7d02aee11d00?w=400" alt="Стрижка">
+                <h3>Классическая стрижка</h3>
+                <p>Профессиональная стрижка для мужчин</p>
+                <span class="price">2000 тг</span>
+                <button onclick="addToCart('Стрижка мужская', 2000)">Записаться</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Покраска">
+                <h3>Окрашивание</h3>
+                <p>Профессиональное окрашивание волос</p>
+                <span class="price">3500 тг</span>
+                <button onclick="addToCart('Окрашивание', 3500)">Записаться</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=400" alt="Укладка">
+                <h3>Укладка и стайлинг</h3>
+                <p>Красивая укладка для любого события</p>
+                <span class="price">2500 тг</span>
+                <button onclick="addToCart('Укладка', 2500)">Записаться</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1562122176-8d7c2cc1b7ff?w=400" alt="Завивка">
+                <h3>Химическая завивка</h3>
+                <p>Красивые локоны на долгое время</p>
+                <span class="price">4000 тг</span>
+                <button onclick="addToCart('Завивка', 4000)">Записаться</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1562005316-56201324e11b?w=400" alt="Уход">
+                <h3>SPA уход за волосами</h3>
+                <p>Восстанавливающий уход и питание</p>
+                <span class="price">1800 тг</span>
+                <button onclick="addToCart('SPA уход', 1800)">Записаться</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1578926078328-123056dd63a3?w=400" alt="Макияж">
+                <h3>Макияж</h3>
+                <p>Профессиональный макияж на любой случай</p>
+                <span class="price">2000 тг</span>
+                <button onclick="addToCart('Макияж', 2000)">Записаться</button>
+            </div>
+        </div>
+    </section>
+    
+    <section id="booking">
+        <h2>📅 Запись на услугу</h2>
+        <form onsubmit="submitBooking(event)">
+            <label for="bookName">Ваше имя:</label>
+            <input type="text" id="bookName" required>
+            <label for="bookPhone">Телефон:</label>
+            <input type="tel" id="bookPhone" required>
+            <label for="bookDate">Дата:</label>
+            <input type="date" id="bookDate" required>
+            <label for="bookTime">Время:</label>
+            <input type="time" id="bookTime" required>
+            <label for="bookService">Выберите услугу:</label>
+            <select id="bookService" required>
+                <option>Классическая стрижка</option>
+                <option>Окрашивание</option>
+                <option>Укладка и стайлинг</option>
+                <option>Химическая завивка</option>
+                <option>SPA уход за волосами</option>
+                <option>Макияж</option>
+            </select>
+            <button type="submit">Записаться</button>
+        </form>
+    </section>
+    
+    <section id="reviews">
+        <h2>⭐ Отзывы клиентов</h2>
+        <div class="grid" id="reviewsContainer" style="grid-template-columns: 1fr;">
+            <div class="card" style="padding: 20px;">
+                <div style="color: #8a2be2; font-size: 1.2em;">★★★★★</div>
+                <h4 style="color: #8a2be2; margin-top: 10px;">Гульнара</h4>
+                <p>"Отличный салон! Мастера очень профессиональные!"</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact">
+        <h2>📞 Контакты</h2>
+        <div style="text-align: center; font-size: 1.1em;">
+            <p>📍 Павлодар, ул. Княжева 12</p>
+            <p>📞 +7 (707) 234-56-78</p>
+            <p>⏰ Пн-Сб: 09:00 - 19:00, Вс: 10:00 - 18:00</p>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© 2026 Style Salon | Ваша красота - наша работа</p>
+    </footer>
+    
+    <button class="cart-btn" onclick="toggleCart()">📅<span class="cart-badge" id="badge">0</span></button>
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3 style="color: #8a2be2;">Ваша запись</h3>
+            <div id="cartItems"></div>
+            <button onclick="checkout()" style="margin-top: 20px;">Подтвердить запись</button>
+            <button onclick="toggleCart()" style="background: #999; margin-top: 10px;">Закрыть</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        
+        window.addEventListener('scroll', updateNav);
+
+        function updateNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const links = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(s => {
+                if (window.pageYOffset >= s.offsetTop - 200) current = s.id;
+            });
+            links.forEach(l => {
+                l.classList.toggle('active', l.href.includes(current));
+            });
+        }
+
+        function setActive(el) {
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            alert(`✅ ${name} добавлена в запись!`);
+        }
+
+        function updateCart() {
+            document.getElementById('badge').textContent = cart.length;
+            let html = cart.map((item, i) => `
+                <div style="padding: 10px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                    <span>${item.name}</span>
+                    <button onclick="removeCart(${i})" style="width: auto; padding: 5px 10px; background: #d32f2f;">✕</button>
+                </div>
+            `).join('') || '<p style="text-align: center; color: #999;">Записей нет</p>';
+            
+            document.getElementById('cartItems').innerHTML = html;
+        }
+
+        function removeCart(i) {
+            cart.splice(i, 1);
+            updateCart();
+        }
+
+        function toggleCart() {
+            document.getElementById('modal').classList.toggle('show');
+        }
+
+        function checkout() {
+            if (!cart.length) {
+                alert('❌ Добавьте услугу!');
+                return;
+            }
+            alert('✅ Вы записаны! Мы вам позвоним для подтверждения.');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            alert('✅ Спасибо! Ваша запись принята. Мы вам перезвоним.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

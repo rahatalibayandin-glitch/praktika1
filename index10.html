@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenSpa - Спа Центр</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fef5f3;
+            color: #333;
+        }
+
+        /* Навигация */
+        nav {
+            background: white;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #c97c7c;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #c97c7c;
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(135deg, #c97c7c 0%, #e8a18f 100%);
+            color: white;
+            padding: 120px 50px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .banner p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #c97c7c;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #c97c7c, #e8a18f);
+            margin: 20px auto 0;
+        }
+
+        /* Процедуры */
+        .procedures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .procedure-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .procedure-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(201, 124, 124, 0.15);
+        }
+
+        .procedure-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #c97c7c 0%, #e8a18f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+        }
+
+        .procedure-info {
+            padding: 25px;
+        }
+
+        .procedure-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .procedure-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            min-height: 50px;
+        }
+
+        .procedure-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .procedure-duration {
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .procedure-price {
+            font-size: 1.3em;
+            color: #c97c7c;
+            font-weight: bold;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #c97c7c 0%, #e8a18f 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(201, 124, 124, 0.3);
+        }
+
+        /* Пакеты */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            border-color: #c97c7c;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(201, 124, 124, 0.15);
+        }
+
+        .package-card.featured {
+            background: linear-gradient(135deg, rgba(201, 124, 124, 0.05) 0%, rgba(232, 161, 143, 0.05) 100%);
+            border-color: #c97c7c;
+            transform: scale(1.05);
+        }
+
+        .package-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #c97c7c;
+        }
+
+        .package-description {
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 50px;
+        }
+
+        .package-price {
+            font-size: 2.5em;
+            color: #c97c7c;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .package-duration {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .package-features {
+            list-style: none;
+            text-align: left;
+            margin: 25px 0;
+        }
+
+        .package-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .package-features li::before {
+            content: '✓ ';
+            color: #c97c7c;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Галерея */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Контактная форма */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        .contact-form h3 {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c97c7c;
+            box-shadow: 0 0 5px rgba(201, 124, 124, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #c97c7c 0%, #e8a18f 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(201, 124, 124, 0.3);
+        }
+
+        /* Футер */
+        footer {
+            background: #333;
+            color: #999;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .banner {
+                padding: 60px 20px;
+            }
+
+            .banner h1 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .procedures-grid,
+            .packages-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🧖 ZenSpa</div>
+        <ul>
+            <li><a href="#procedures">Процедуры</a></li>
+            <li><a href="#packages">Пакеты</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#booking">Бронирование</a></li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+        <h1>Откройте Для Себя Полную Релаксацию</h1>
+        <p>Премиум спа-услуги для вашего здоровья и благополучия</p>
+        <a href="#booking" class="cta-btn">Записаться на процедуру</a>
+    </section>
+
+    <section id="procedures">
+        <h2>Наши Процедуры</h2>
+        <div class="procedures-grid">
+            <div class="procedure-card">
+                <div class="procedure-image">💆</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Классический массаж</div>
+                    <div class="procedure-description">Полный релаксирующий массаж тела с использованием масел</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 60 мин</span>
+                        <span class="procedure-price">15 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+
+            <div class="procedure-card">
+                <div class="procedure-image">🧖</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Уход за лицом</div>
+                    <div class="procedure-description">Премиум уход с масками и сыворотками</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 50 мин</span>
+                        <span class="procedure-price">12 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+
+            <div class="procedure-card">
+                <div class="procedure-image">🛀</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Ванна с минералами</div>
+                    <div class="procedure-description">Лечебная ванна с эфирными маслами и минеральными солями</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 30 мин</span>
+                        <span class="procedure-price">8 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+
+            <div class="procedure-card">
+                <div class="procedure-image">🌸</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Скраб и пилинг</div>
+                    <div class="procedure-description">Глубокое очищение и отшелушивание кожи</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 40 мин</span>
+                        <span class="procedure-price">10 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+
+            <div class="procedure-card">
+                <div class="procedure-image">🧴</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Обёртывание телом</div>
+                    <div class="procedure-description">Питательное обёртывание с морскими водорослями</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 60 мин</span>
+                        <span class="procedure-price">14 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+
+            <div class="procedure-card">
+                <div class="procedure-image">💅</div>
+                <div class="procedure-info">
+                    <div class="procedure-name">Рефлексотерапия</div>
+                    <div class="procedure-description">Точечный массаж стоп и рефлексотерапия</div>
+                    <div class="procedure-details">
+                        <span class="procedure-duration">⏱️ 45 мин</span>
+                        <span class="procedure-price">11 000 ₸</span>
+                    </div>
+                    <button class="book-btn">Забронировать</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages">
+        <h2>Спа Пакеты</h2>
+        <div class="packages-grid">
+            <div class="package-card">
+                <div class="package-name">Выходной День</div>
+                <div class="package-description">Идеален для активного восстановления</div>
+                <div class="package-price">35 000 ₸</div>
+                <div class="package-duration">3 часа</div>
+                <ul class="package-features">
+                    <li>Классический массаж (60 мин)</li>
+                    <li>Уход за лицом (50 мин)</li>
+                    <li>Чай и закуски</li>
+                </ul>
+                <button class="book-btn">Выбрать</button>
+            </div>
+
+            <div class="package-card featured">
+                <div class="package-name">Люкс Релаксация</div>
+                <div class="package-description">Полный спектр спа-услуг</div>
+                <div class="package-price">65 000 ₸</div>
+                <div class="package-duration">5 часов</div>
+                <ul class="package-features">
+                    <li>Ванна с минералами (30 мин)</li>
+                    <li>Массаж спины и шеи (60 мин)</li>
+                    <li>Уход за лицом (50 мин)</li>
+                    <li>Обёртывание телом (60 мин)</li>
+                    <li>Лёгкий обед</li>
+                </ul>
+                <button class="book-btn">Выбрать</button>
+            </div>
+
+            <div class="package-card">
+                <div class="package-name">Премиум Уход</div>
+                <div class="package-description">Интенсивный уход за телом</div>
+                <div class="package-price">50 000 ₸</div>
+                <div class="package-duration">4 часа</div>
+                <ul class="package-features">
+                    <li>Скраб и пилинг (40 мин)</li>
+                    <li>Массаж тела (60 мин)</li>
+                    <li>Рефлексотерапия (45 мин)</li>
+                    <li>Чай и фрукты</li>
+                </ul>
+                <button class="book-btn">Выбрать</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Галерея Спа</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600618528822-8f601e0f6461?w=300&h=250&fit=crop" alt="Спа 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1609268025747-e55cd5c8a433?w=300&h=250&fit=crop" alt="Спа 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1603337249580-61a0b3e5b00d?w=300&h=250&fit=crop" alt="Спа 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605296240704-52e77b62584e?w=300&h=250&fit=crop" alt="Спа 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1603338313099-f6df44bdb3ae?w=300&h=250&fit=crop" alt="Спа 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1576091160550-112173f7f869?w=300&h=250&fit=crop" alt="Спа 6">
+            </div>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="contact-form">
+            <h3>📅 Забронировать Процедуру</h3>
+            <form>
+                <div class="form-group">
+                    <label>Ваше имя</label>
+                    <input type="text" placeholder="Иван Петров" required>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" placeholder="+7 (700) 123-45-67" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Выберите процедуру</label>
+                    <select required>
+                        <option>-- Выберите процедуру --</option>
+                        <option>Классический массаж</option>
+                        <option>Уход за лицом</option>
+                        <option>Ванна с минералами</option>
+                        <option>Скраб и пилинг</option>
+                        <option>Обёртывание телом</option>
+                        <option>Рефлексотерапия</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Дата</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Время</label>
+                    <input type="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Особые пожелания</label>
+                    <textarea placeholder="Расскажите о ваших предпочтениях..." rows="4"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Забронировать</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ZenSpa. Все права защищены.</p>
+    </footer>
+</body>
+</html>

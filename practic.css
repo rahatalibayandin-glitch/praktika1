@@ -1,0 +1,361 @@
+/* Общие стили */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #121212; /* тёмная тема по умолчанию */
+  color: #eee;
+  transition: all 0.3s ease;
+}
+
+/* Светлая тема через чекбокс */
+#theme-toggle:checked ~ body {
+  background: #f4f4f4;
+  color: #222;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 120px 20px;
+  background-image: url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  color: white;
+  transition: all 0.3s ease;
+}
+header::before {
+  content: "";
+  position: absolute;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.5);
+  transition: all 0.3s ease;
+}
+#theme-toggle:checked ~ body header::before {
+  background: rgba(255,255,255,0.2);
+}
+header h1, header p {
+  position: relative;
+  margin: 0;
+}
+
+/* Навигация */
+nav {
+  display: flex;
+  justify-content: center;
+  background: #333;
+  padding: 15px;
+  flex-wrap: wrap;
+  transition: all 0.3s ease;
+}
+nav a {
+  color: white;
+  margin: 0 20px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+/* Стили для светлой темы навигации */
+#theme-toggle:checked ~ body nav {
+  background: #e0e0e0;
+}
+#theme-toggle:checked ~ body nav a {
+  color: #000;
+}
+
+/* Секции */
+section {
+  padding: 40px 20px;
+  text-align: center;
+  animation: fade 1s ease;
+}
+
+/* Карточки меню */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.card {
+  background: #1e1e1e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  color: #eee;
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+.card h3, .card p, .card span {
+  margin: 10px;
+}
+.card span {
+  display: block;
+  font-weight: bold;
+  color: orange;
+}
+
+/* Светлая тема для карточек */
+#theme-toggle:checked ~ body .card,
+#theme-toggle:checked ~ body .season-card,
+#theme-toggle:checked ~ body .popup-content {
+  background: white;
+  color: #222;
+}
+
+/* Сезонные предложения */
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+.season-card {
+  background: #1e1e1e;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.season-card:hover {
+  transform: scale(1.05);
+}
+.season-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Слайдер */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  height: 300px;
+}
+.slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top:0; left:0;
+  opacity: 0;
+  animation: slideAnim 42s infinite;
+  border-radius: 10px;
+}
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide:nth-child(1) { animation-delay: 0s; }
+.slide:nth-child(2) { animation-delay: 3s; }
+.slide:nth-child(3) { animation-delay: 6s; }
+.slide:nth-child(4) { animation-delay: 9s; }
+.slide:nth-child(5) { animation-delay: 12s; }
+.slide:nth-child(6) { animation-delay: 15s; }
+.slide:nth-child(7) { animation-delay: 18s; }
+.slide:nth-child(8) { animation-delay: 21s; }
+.slide:nth-child(9) { animation-delay: 24s; }
+.slide:nth-child(10) { animation-delay: 27s; }
+.slide:nth-child(11) { animation-delay: 30s; }
+.slide:nth-child(12) { animation-delay: 33s; }
+.slide:nth-child(13) { animation-delay: 36s; }
+.slide:nth-child(14) { animation-delay: 39s; }
+
+/* Анимация появления слайдов */
+@keyframes slideAnim {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  20% { opacity: 1; }
+  25% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Footer */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+#theme-toggle:checked ~ body footer {
+  background: #ddd;
+  color: #222;
+}
+
+/* Попап */
+.popup {
+  position: fixed;
+  top:0; left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.popup:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+.popup-content {
+  background: #1e1e1e;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  text-decoration: none;
+  font-size: 22px;
+  color: white;
+}
+#theme-toggle:checked ~ body .popup-content .close {
+  color: black;
+}
+
+/* Анимация появления секций */
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Кнопка темы через чекбокс */
+.theme-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #ff9800;
+  color: white;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Чашка с дымом */
+.coffee {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 40px;
+  z-index: 1000;
+}
+.coffee::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: -10px;
+  width: 6px;
+  height: 20px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: smoke 3s infinite;
+}
+.coffee::before {
+  content: "";
+  position: absolute;
+  left: 25px;
+  top: -10px;
+  width: 6px;
+  height: 20px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: smoke 3s infinite 1s;
+}
+.coffee span {
+  position: absolute;
+  left: 5px;
+  top: -10px;
+  width: 6px;
+  height: 20px;
+  background: rgba(255,255,255,0.8);
+  border-radius: 50%;
+  filter: blur(2px);
+  animation: smoke 3s infinite 2s;
+}
+@keyframes smoke{
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  50% { transform: translateY(-20px) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-50px) scale(1.5); opacity: 0; }
+}
+
+/* Адаптивность */
+@media(max-width:900px){
+  .menu-grid{grid-template-columns: repeat(2,1fr);}
+  .season-grid{grid-template-columns: 1fr;}
+}
+@media(max-width:600px){
+  nav{flex-direction: column; padding:10px;}
+  nav a{margin:10px 0; font-size:16px;}
+  header{padding:80px 15px;}
+  .menu-grid{grid-template-columns:1fr;}
+  .card img, .season-card img{height:180px;}
+  section{padding:30px 10px;}
+  .slider{height:200px;}
+}
+@media(max-width:400px){
+  header h1{font-size:24px;}
+  header p{font-size:14px;}
+  .card span{font-size:14px;}
+  nav a{font-size:14px;}
+  .popup-content{padding:20px; max-width:300px;}
+}
+/* СВЕТЛАЯ ТЕМА */
+body.light {
+  background: #f4f4f4;
+  color: #222;
+}
+
+body.light nav {
+  background: #e0e0e0;
+}
+
+body.light nav a {
+  color: #000;
+}
+
+body.light .card,
+body.light .season-card,
+body.light .popup-content {
+  background: #ffffff;
+  color: #222;
+}
+
+body.light footer {
+  background: #ddd;
+  color: #222;
+}
+
+body.light header::before {
+  background: rgba(255,255,255,0.2);
+}
+
+body.light .close {
+  color: black;
+}

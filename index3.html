@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - SaaS Платформа</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+        }
+
+        /* Навигация */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        /* Герой */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Секции */
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.8em;
+            margin-bottom: 50px;
+            text-align: center;
+            color: #1a1a1a;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #2563eb;
+            margin: 20px auto 0;
+        }
+
+        /* Особенности */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Ценообразование */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .pricing-card {
+            border: 2px solid #eee;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: #2563eb;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(59, 130, 246, 0.05) 100%);
+            transform: scale(1.05);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 2.5em;
+            color: #2563eb;
+            margin: 20px 0;
+            font-weight: 700;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #2563eb;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .pricing-card .btn {
+            margin-top: 30px;
+            display: block;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 80px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .cta-section h2::after {
+            background: white;
+        }
+
+        /* Футер */
+        footer {
+            background: #1a1a1a;
+            color: #999;
+            padding: 40px 50px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                gap: 20px;
+                font-size: 0.9em;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .cta-section {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">TechFlow</div>
+        <ul>
+            <li><a href="#features">Особенности</a></li>
+            <li><a href="#pricing">Цены</a></li>
+            <li><a href="#">Документация</a></li>
+            <li><a href="#" class="btn btn-primary" style="padding: 10px 20px; margin: 0;">Вход</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Управляйте вашим бизнесом умнее</h1>
+            <p>Облачная платформа для автоматизации и аналитики</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Начать бесплатно</a>
+                <a href="#" class="btn btn-secondary">Посмотреть демо</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Мощные Особенности</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Молниеносная Скорость</h3>
+                <p>Обработка миллионов транзакций в секунду</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Безопасность</h3>
+                <p>Военный уровень шифрования и защиты данных</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Аналитика</h3>
+                <p>Подробные отчёты и визуализация данных</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Автоматизация</h3>
+                <p>Автоматизируйте рутинные задачи</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Масштабируемость</h3>
+                <p>Растите без ограничений</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Интеграции</h3>
+                <p>Подключение с 500+ популярных сервисов</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2>Гибкое Ценообразование</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Стартер</h3>
+                <p class="price">$29<span style="font-size: 0.4em;">/мес</span></p>
+                <ul class="pricing-features">
+                    <li>До 10,000 запросов</li>
+                    <li>2 пользователя</li>
+                    <li>Базовая поддержка</li>
+                    <li>1 интеграция</li>
+                </ul>
+                <button class="btn btn-primary">Выбрать</button>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Профессионал</h3>
+                <p class="price">$99<span style="font-size: 0.4em;">/мес</span></p>
+                <ul class="pricing-features">
+                    <li>Неограниченные запросы</li>
+                    <li>Неограниченные пользователи</li>
+                    <li>Приоритетная поддержка</li>
+                    <li>50 интеграций</li>
+                </ul>
+                <button class="btn btn-primary">Выбрать</button>
+            </div>
+            <div class="pricing-card">
+                <h3>Энтерпрайз</h3>
+                <p class="price">По запросу</p>
+                <ul class="pricing-features">
+                    <li>Всё из Профессионала</li>
+                    <li>Личный менеджер</li>
+                    <li>SLA гарантия</li>
+                    <li>Кастомные решения</li>
+                </ul>
+                <button class="btn btn-secondary" style="color: #2563eb; border-color: #2563eb;">Связаться</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Готовы начать?</h2>
+        <p style="font-size: 1.2em; margin-bottom: 30px;">Присоединитесь к тысячам компаний, которые уже используют TechFlow</p>
+        <a href="#" class="btn btn-primary">Начать бесплатный пробный период</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 TechFlow. Все права защищены.</p>
+    </footer>
+</body>
+</html>

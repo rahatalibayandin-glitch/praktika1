@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelStay - Бронирование Отелей</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        /* Навигация */
+        nav {
+            background: white;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #1e88e5;
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .banner h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .banner p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        /* Поиск */
+        .search-section {
+            background: white;
+            padding: 30px 50px;
+            margin: -40px 50px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1e88e5;
+            box-shadow: 0 0 5px rgba(30, 136, 229, 0.3);
+        }
+
+        .search-btn {
+            grid-column: auto;
+            align-self: flex-end;
+            padding: 12px 40px;
+            background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.3);
+        }
+
+        /* Фильтры и результаты */
+        .results-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 50px auto;
+            gap: 30px;
+            padding: 0 50px;
+        }
+
+        .filters {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .filter-group h3 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        /* Результаты */
+        .hotels-container {
+            flex: 1;
+        }
+
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .hotel-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .hotel-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .hotel-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #ffc107;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .hotel-info {
+            padding: 20px;
+        }
+
+        .hotel-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .hotel-location {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .hotel-description {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .hotel-amenities {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .amenity-tag {
+            background: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .hotel-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .hotel-price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1e88e5;
+        }
+
+        .book-btn {
+            padding: 10px 20px;
+            background: #1e88e5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background: #1565c0;
+        }
+
+        @media (max-width: 968px) {
+            .results-container {
+                flex-direction: column;
+            }
+
+            .filters {
+                width: 100%;
+            }
+
+            .hotels-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .banner {
+                padding: 50px 20px;
+            }
+
+            .banner h1 {
+                font-size: 2em;
+            }
+
+            .search-section {
+                margin: -30px 20px 0;
+                padding: 20px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .results-container {
+                padding: 0 20px;
+            }
+
+            .hotels-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">✈️ TravelStay</div>
+        <ul>
+            <li><a href="#">Отели</a></li>
+            <li><a href="#">Квартиры</a></li>
+            <li><a href="#">Мои бронирования</a></li>
+            <li><a href="#">Поддержка</a></li>
+        </ul>
+    </nav>
+
+    <section class="banner">
+        <h1>Найдите идеальное место для отдыха</h1>
+        <p>Выбирайте из лучших отелей и апартаментов по всему миру</p>
+    </section>
+
+    <div class="search-section">
+        <div class="search-form">
+            <div class="form-group">
+                <label>Пункт назначения</label>
+                <input type="text" placeholder="Город или адрес" value="">
+            </div>
+            <div class="form-group">
+                <label>Заезд</label>
+                <input type="date">
+            </div>
+            <div class="form-group">
+                <label>Выезд</label>
+                <input type="date">
+            </div>
+            <div class="form-group">
+                <label>Гости</label>
+                <select>
+                    <option>1 гость</option>
+                    <option>2 гостя</option>
+                    <option>3 гостя</option>
+                    <option>4+ гостей</option>
+                </select>
+            </div>
+            <button class="search-btn">🔍 Поиск</button>
+        </div>
+    </div>
+
+    <div class="results-container">
+        <div class="filters">
+            <div class="filter-group">
+                <h3>Цена за ночь</h3>
+                <label>Min: <input type="number" style="width: 70px;" value="0"></label>
+                <label style="margin-top: 8px;">Max: <input type="number" style="width: 70px;" value="50000"></label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Рейтинг</h3>
+                <label><input type="checkbox"> ⭐⭐⭐⭐⭐ (4.8+)</label>
+                <label><input type="checkbox"> ⭐⭐⭐⭐ (4.0+)</label>
+                <label><input type="checkbox"> ⭐⭐⭐ (3.0+)</label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Тип жилья</h3>
+                <label><input type="checkbox"> Отель</label>
+                <label><input type="checkbox"> Апартаменты</label>
+                <label><input type="checkbox"> Вилла</label>
+                <label><input type="checkbox"> Хостел</label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Услуги</h3>
+                <label><input type="checkbox"> WiFi</label>
+                <label><input type="checkbox"> Бассейн</label>
+                <label><input type="checkbox"> Спортзал</label>
+                <label><input type="checkbox"> Ресторан</label>
+            </div>
+        </div>
+
+        <div class="hotels-container">
+            <div class="hotels-grid" id="hotelsGrid">
+                <!-- Отели будут добавлены скриптом -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hotels = [
+            { id: 1, name: 'Grand Hotel Palace', location: 'Алматы, центр города', rating: 4.8, price: 45000, image: 'https://via.placeholder.com/300x250?text=Grand+Hotel', amenities: ['WiFi', 'Бассейн', 'Ресторан'] },
+            { id: 2, name: 'Urban Apartments', location: 'Нур-Султан', rating: 4.5, price: 25000, image: 'https://via.placeholder.com/300x250?text=Urban', amenities: ['WiFi', 'Кухня', 'Парковка'] },
+            { id: 3, name: 'Mountain Resort', location: 'Чимбулак', rating: 4.9, price: 55000, image: 'https://via.placeholder.com/300x250?text=Mountain', amenities: ['Спортзал', 'Сауна', 'Горячие ванны'] },
+            { id: 4, name: 'City Budget Inn', location: 'Алматы', rating: 4.2, price: 15000, image: 'https://via.placeholder.com/300x250?text=Budget', amenities: ['WiFi', 'Завтрак'] },
+            { id: 5, name: 'Lakeside Villa', location: 'Капшагай', rating: 4.7, price: 35000, image: 'https://via.placeholder.com/300x250?text=Villa', amenities: ['Пляж', 'Ресторан', 'Спа'] },
+            { id: 6, name: 'Luxury Suite Hotel', location: 'Алматы, элитный район', rating: 4.9, price: 75000, image: 'https://via.placeholder.com/300x250?text=Luxury', amenities: ['Всё включено', 'Консьерж', 'Лимузин'] },
+        ];
+
+        function renderHotels() {
+            const grid = document.getElementById('hotelsGrid');
+            grid.innerHTML = hotels.map(hotel => `
+                <div class="hotel-card">
+                    <div style="position: relative;">
+                        <img src="${hotel.image}" alt="${hotel.name}" class="hotel-image">
+                        <div class="hotel-rating">⭐ ${hotel.rating}</div>
+                    </div>
+                    <div class="hotel-info">
+                        <div class="hotel-name">${hotel.name}</div>
+                        <div class="hotel-location">📍 ${hotel.location}</div>
+                        <div class="hotel-description">Комфортное размещение с современным сервисом</div>
+                        <div class="hotel-amenities">
+                            ${hotel.amenities.map(a => `<span class="amenity-tag">${a}</span>`).join('')}
+                        </div>
+                        <div class="hotel-footer">
+                            <div class="hotel-price">${hotel.price} тг</div>
+                            <button class="book-btn" onclick="alert('Бронирование ' + '${hotel.name}')">Забронировать</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderHotels();
+    </script>
+</body>
+</html>

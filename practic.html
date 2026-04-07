@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoffeeTime</title>
+<link rel="stylesheet" href="practic.css">
+</head>
+
+<body>
+
+<div class="coffee">
+☕
+<div class="smoke"></div>
+<div class="smoke"></div>
+<div class="smoke"></div>
+</div>
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
+<header>
+  <h1>CoffeeTime ☕</h1>
+  <p>Уютное кафе с лучшим кофе в Павлодаре. Наслаждайтесь ароматом и вкусом!</p>
+</header>
+
+<nav>
+  <a href="#about">О нас</a>
+  <a href="#menu">Меню</a>
+  <a href="#season">Сезонные</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#contact">Контакты</a>
+</nav>
+
+<section id="about">
+  <h2>О нас</h2>
+  <p>CoffeeTime – место для ценителей качественного кофе и свежей выпечки. 
+     Мы создаём уютную атмосферу для работы, встреч с друзьями и семейных посиделок.</p>
+  <p>Наши бариста – мастера своего дела, которые подбирают вкусы и рецепты на любой сезон.</p>
+</section>
+
+<section id="menu">
+  <h2>Популярные блюда и напитки</h2>
+  <div class="menu-grid">
+    <a href="#capuccino" class="card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Капучино">
+      <h3>Капучино</h3>
+      <p>Ароматный кофе с нежной молочной пенкой. Идеальный напиток для утреннего заряда бодрости.</p>
+      <span>1200 тг</span>
+    </a>
+
+    <a href="#latte" class="card">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Латте">
+      <h3>Латте</h3>
+      <p>Классический кофе с молоком, с возможностью добавить сироп на выбор: ваниль, карамель или шоколад.</p>
+      <span>1300 тг</span>
+    </a>
+
+    <a href="#americano" class="card">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Американо">
+      <h3>Американо</h3>
+      <p>Крепкий эспрессо с горячей водой. Настоящий кофе для настоящих ценителей крепкого вкуса.</p>
+      <span>1100 тг</span>
+    </a>
+
+    <a href="#cheesecake" class="card">
+      <img src="https://www.koolinar.ru/all_image/article/3/3938/article-dfdbb458-1a05-4043-86a6-06f0cd052eb0_large.jpg" alt="Чизкейк">
+      <h3>Чизкейк</h3>
+      <p>Сливочный десерт с клубникой или шоколадом. Тонкая текстура и насыщенный вкус.</p>
+      <span>1500 тг</span>
+    </a>
+
+    <a href="#croissant" class="card">
+      <img src="https://avatars.mds.yandex.net/i?id=9c5f2ce74212957fe43bbdb380a9fcab_l-5228090-images-thumbs&n=13" alt="Круассан">
+      <h3>Круассан</h3>
+      <p>Французская выпечка с маслом и джемом. Идеально сочетается с кофе или чаем.</p>
+      <span>900 тг</span>
+    </a>
+
+    <a href="#muffin" class="card">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" alt="Маффин">
+      <h3>Маффин</h3>
+      <p>Пышный кекс с шоколадной крошкой или ягодами. Отличный десерт для любой поры дня.</p>
+      <span>800 тг</span>
+    </a>
+  </div>
+</section>
+
+<section id="season">
+  <h2>Сезонные предложения</h2>
+  <div class="season-grid">
+
+    <a href="#pumpkin" class="season-card">
+      <img src="https://avatars.mds.yandex.net/i?id=f99d7ab86b1c25f5f26c9fa070a5cd04bce44304-9181286-images-thumbs&n=13" alt="Тыквенный латте">
+      <h3>Тыквенный латте</h3>
+      <p>Нежный латте с тыквенным сиропом и специями. Только осенью!</p>
+      <span>1400 тг</span>
+    </a>
+
+    <a href="#mint" class="season-card">
+      <img src="https://cs1.livemaster.ru/storage/eb/16/55e28a7374061b8f147011dd5du0--materialy-dlya-tvorchestva-otdushka-ssha-mokko-s-myatoj.jpg" alt="Мятный мокко">
+      <h3>Мятный мокко</h3>
+      <p>Шоколадный кофе с мятным сиропом.</p>
+      <span>1500 тг</span>
+    </a>
+
+  </div>
+</section>
+<section id="gallery">
+  <h2>Галерея</h2>
+  <div class="slider">
+    <div class="slide"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31" alt="Кофе1"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085" alt="Кофе2"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Кофе3"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187" alt="Кофе4"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93" alt="Кофе5"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Кофе6"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" alt="Кофе7"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e" alt="Кофе8"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c" alt="Кофе9"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2" alt="Кофе10"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd" alt="Кофе11"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096" alt="Кофе12"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1461988320302-91bde64fc8e4" alt="Кофе13"></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd" alt="Кофе14"></div>
+  </div>
+</section>
+<section id="contact">
+  <h2>Контакты</h2>
+  <p>📍 Павлодар, ул. блаблабла</p>
+  <p>📞 +7 707 125 26 64</p>
+  <p>✉ info@coffeetime.kz</p>
+  <p>⏰ Часы работы: 08:00 - 22:00</p>
+</section>
+<footer>
+  <p>© 2026 CoffeeTime</p>
+</footer>
+<div id="capuccino" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Капучино</h2><p>Состав: эспрессо, горячее молоко, молочная пенка.</p>
+  </div>
+</div>
+<div id="latte" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Латте</h2><p>Состав: эспрессо, молоко, пенка, сироп.</p>
+  </div>
+</div>
+<div id="americano" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Американо</h2><p>Состав: двойной эспрессо, горячая вода.</p>
+  </div>
+</div>
+<div id="cheesecake" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Чизкейк</h2><p>Состав: сливочный сыр, клубника, печенье, масло, сахар, яйца.</p>
+  </div>
+</div>
+<div id="croissant" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Круассан</h2><p>Состав: мука, масло, дрожжи, сахар.</p>
+  </div>
+</div>
+<div id="muffin" class="popup">
+  <div class="popup-content"><a href="#" class="close">✖</a>
+    <h2>Маффин</h2><p>Состав: мука, яйца, масло, сахар, шоколад или ягоды.</p>
+  </div>
+</div>
+<div id="pumpkin" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">✖</a>
+    <h2>Тыквенный латте</h2>
+    <p>Состав: эспрессо, молоко, тыквенный сироп, корица и мускатный орех.</p>
+  </div>
+</div>
+<div id="mint" class="popup">
+  <div class="popup-content">
+    <a href="#" class="close">✖</a>
+    <h2>Мятный мокко</h2>
+    <p>Состав: эспрессо, шоколад, молоко, мятный сироп, взбитые сливки.</p>
+  </div>
+</div>
+<script>
+let slides = document.querySelectorAll('.slide');
+let current = 0;
+setInterval(() => {
+  slides[current].style.display = 'none';
+  current = (current+1)%slides.length;
+  slides[current].style.display = 'block';
+}, 3000);
+
+</script>
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light")
+  let btn=document.querySelector(".theme-btn")
+  if(document.body.classList.contains("light")){
+    btn.innerHTML="☀"
+  }else{
+    btn.innerHTML="🌙"
+  }
+}
+</script>
+</body>
+</html>
